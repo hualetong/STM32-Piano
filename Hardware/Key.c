@@ -14,7 +14,7 @@ void Key_Init(void) {
 	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_5 | GPIO_Pin_6 | GPIO_Pin_7 | GPIO_Pin_8 | GPIO_Pin_9 | GPIO_Pin_12 | GPIO_Pin_13 | GPIO_Pin_14 | GPIO_Pin_15;
 	GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
 	GPIO_Init(GPIOB,&GPIO_InitStructure);
-	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_8 | GPIO_Pin_9 | GPIO_Pin_10 | GPIO_Pin_11 | GPIO_Pin_12;
+	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_8 | GPIO_Pin_9 | GPIO_Pin_10 | GPIO_Pin_11;
 	GPIO_Init(GPIOA, &GPIO_InitStructure);
 }
 
@@ -49,23 +49,20 @@ uint8_t Key_GetNum(void) {
 	if (GPIO_ReadInputDataBit(GPIOA,KEY_F4) == 1) {
 		KeyNum = 8;
 	}
-	if (GPIO_ReadInputDataBit(GPIOA,KEY_G4) == 1) {
+	if (GPIO_ReadInputDataBit(GPIOB,KEY_A4) == 1) {
 		KeyNum = 9;
 	}
-	if (GPIO_ReadInputDataBit(GPIOB,KEY_A4) == 1) {
+	if (GPIO_ReadInputDataBit(GPIOB,KEY_B4) == 1) {
 		KeyNum = 10;
 	}
-	if (GPIO_ReadInputDataBit(GPIOB,KEY_B4) == 1) {
+	if (GPIO_ReadInputDataBit(GPIOB,KEY_C5) == 1) {
 		KeyNum = 11;
 	}
-	if (GPIO_ReadInputDataBit(GPIOB,KEY_C5) == 1) {
+	if (GPIO_ReadInputDataBit(GPIOB,KEY_D5) == 1) {
 		KeyNum = 12;
 	}
-	if (GPIO_ReadInputDataBit(GPIOB,KEY_D5) == 1) {
-		KeyNum = 13;
-	}
 	if (GPIO_ReadInputDataBit(GPIOB,KEY_E5) == 1) {
-		KeyNum = 14;
+		KeyNum = 13;
 	}
 	
 	return KeyNum;
