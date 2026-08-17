@@ -25,28 +25,28 @@ void Key_Init(void) {
   */
 uint8_t Key_GetNum(void) {
 	uint8_t KeyNum = 0;
-	if (GPIO_ReadInputDataBit(GPIOB,KEY_E3) == 1) {
+	if (GPIO_ReadInputDataBit(GPIOB,KEY_G3) == 1) {
 		KeyNum = 1;
 	}
-	if (GPIO_ReadInputDataBit(GPIOB,KEY_G3) == 1) {
+	if (GPIO_ReadInputDataBit(GPIOB,KEY_A3) == 1) {
 		KeyNum = 2;
 	}
-	if (GPIO_ReadInputDataBit(GPIOB,KEY_A3) == 1) {
+	if (GPIO_ReadInputDataBit(GPIOB,KEY_B3) == 1) {
 		KeyNum = 3;
 	}
-	if (GPIO_ReadInputDataBit(GPIOB,KEY_B3) == 1) {
+	if (GPIO_ReadInputDataBit(GPIOB,KEY_C4) == 1) {
 		KeyNum = 4;
 	}
-	if (GPIO_ReadInputDataBit(GPIOA,KEY_C4) == 1) {
+	if (GPIO_ReadInputDataBit(GPIOA,KEY_D4) == 1) {
 		KeyNum = 5;
 	}
-	if (GPIO_ReadInputDataBit(GPIOA,KEY_D4) == 1) {
+	if (GPIO_ReadInputDataBit(GPIOA,KEY_E4) == 1) {
 		KeyNum = 6;
 	}
-	if (GPIO_ReadInputDataBit(GPIOA,KEY_E4) == 1) {
+	if (GPIO_ReadInputDataBit(GPIOA,KEY_F4) == 1) {
 		KeyNum = 7;
 	}
-	if (GPIO_ReadInputDataBit(GPIOA,KEY_F4) == 1) {
+	if (GPIO_ReadInputDataBit(GPIOA,KEY_G4) == 1) {
 		KeyNum = 8;
 	}
 	if (GPIO_ReadInputDataBit(GPIOB,KEY_A4) == 1) {
