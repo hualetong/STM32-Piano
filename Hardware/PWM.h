@@ -7,4 +7,7 @@
 
 void PWM_Init(void);
 void PWM_Set(uint16_t Freq, uint16_t Duty);
+uint16_t PWM_GetFreq(void);
+uint16_t PWM_GetDuty(void);
+
 #endif

@@ -36,7 +36,7 @@ void PWM_Init(void) {
 void PWM_SetFreq(uint16_t Freq) {
     if (Freq <= 100) {Freq = 100;}
     uint16_t PSC, ARR;
-    PSC = TIM2 -> PSC;
+    PSC = TIM2->PSC;
     ARR = CK_PSC / (PSC + 1) / Freq - 1;
     TIM_SetAutoreload(TIM2, ARR);
 }
@@ -44,7 +44,7 @@ void PWM_SetFreq(uint16_t Freq) {
 void PWM_SetDuty(uint16_t Duty) {
     if (Duty >= 100) {Duty = 100;}
     uint16_t ARR, CCR;
-    ARR = TIM2 -> ARR;
+    ARR = TIM2->ARR;
     CCR = Duty * (ARR + 1) / 100;
     TIM_SetCompare1(TIM2, CCR);
 }
@@ -52,4 +52,18 @@ void PWM_SetDuty(uint16_t Duty) {
 void PWM_Set(uint16_t Freq, uint16_t Duty) {
     PWM_SetFreq(Freq);
     PWM_SetDuty(Duty);
+}
+
+uint16_t PWM_GetFreq(void) {
+    uint16_t PSC, ARR;
+    PSC = TIM2->PSC;
+    ARR = TIM2->ARR;
+    return CK_PSC / (PSC + 1) / (ARR + 1);
+}
+
+uint16_t PWM_GetDuty(void) {
+    uint16_t CCR, Period;
+    CCR = TIM2->CCR1;
+    Period = TIM2->ARR + 1;
+    return (100 * CCR + Period / 2) / Period;
 }
