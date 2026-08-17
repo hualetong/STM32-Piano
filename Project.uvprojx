@@ -735,6 +735,16 @@
               <FileType>5</FileType>
               <FilePath>.\Hardware\BEEP.h</FilePath>
             </File>
+            <File>
+              <FileName>Piano.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Hardware\Piano.c</FilePath>
+            </File>
+            <File>
+              <FileName>Piano.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Hardware\Piano.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

@@ -1,11 +1,11 @@
 #include "stm32f10x.h"                  // Device header
-#include "Delay.h"
-#include "BEEP.h"
+#include "Piano.h"
 
 int main(void) {
-	BEEP_Init();
+	Piano_Init();
+	
 	while (1) {
-
+		Piano_Play(20);
 	} 
 }
 
