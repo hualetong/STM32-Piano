@@ -4,6 +4,12 @@
 //Freq = CK_PSC/(PSC+1)/(ARR+1)
 //Duty = CCR/(ARR + 1)
 
+/**
+  * @brief PWM初始化 TIM2 CH1
+  * @param  无
+  * @retval 无
+  */
+
 void PWM_Init(void) {
     RCC_APB1PeriphClockCmd(RCC_APB1Periph_TIM2, ENABLE);
     RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA, ENABLE);
@@ -33,6 +39,12 @@ void PWM_Init(void) {
     TIM_Cmd(TIM2, ENABLE);
 }
 
+/**
+  * @brief PWM频率设置
+  * @param  Freq 频率
+  * @retval 无
+  */
+
 void PWM_SetFreq(uint16_t Freq) {
     if (Freq <= 100) {Freq = 100;}
     uint16_t PSC, ARR;
@@ -41,6 +53,11 @@ void PWM_SetFreq(uint16_t Freq) {
     TIM_SetAutoreload(TIM2, ARR);
 }
 
+/**
+  * @brief PWM占空比设置
+  * @param  Duty 占空比 0-100
+  * @retval 无
+  */
 void PWM_SetDuty(uint16_t Duty) {
     if (Duty >= 100) {Duty = 100;}
     uint16_t ARR, CCR;
@@ -49,11 +66,22 @@ void PWM_SetDuty(uint16_t Duty) {
     TIM_SetCompare1(TIM2, CCR);
 }
 
+/**
+  * @brief PWM参数设置
+  * @param Freq 频率
+  * @param Duty 占空比 0-100
+  * @retval 无
+  */
 void PWM_Set(uint16_t Freq, uint16_t Duty) {
     PWM_SetFreq(Freq);
     PWM_SetDuty(Duty);
 }
 
+/**
+  * @brief PWM获取频率
+  * @param  无
+  * @retval 当前频率
+  */
 uint16_t PWM_GetFreq(void) {
     uint16_t PSC, ARR;
     PSC = TIM2->PSC;
@@ -61,6 +89,11 @@ uint16_t PWM_GetFreq(void) {
     return CK_PSC / (PSC + 1) / (ARR + 1);
 }
 
+/**
+  * @brief PWM获取占空比
+  * @param  无
+  * @retval 当前占空比
+  */
 uint16_t PWM_GetDuty(void) {
     uint16_t CCR, Period;
     CCR = TIM2->CCR1;
